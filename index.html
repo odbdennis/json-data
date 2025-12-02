@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admission Data Viewer</title>
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    th {
+      background: #3498db;
+      color: #fff;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    .meta {
+      margin: 10px 0;
+      font-weight: 600;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Admission List (2024/2025 - Private Sponsorship)</h1>
+  <div class="meta" id="metaInfo"></div>
+  <table id="studentsTable">
+    <thead>
+      <tr>
+        <th>Serial No</th>
+        <th>Index No</th>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Year</th>
+        <th>District</th>
+        <th>Course</th>
+        <th>Total Weight</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // Load JSON file
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        const admission = data.admissionData;
+        document.getElementById('metaInfo').textContent =
+          `Program: ${admission.program} | Year: ${admission.year}`;
+
+        const tbody = document.querySelector('#studentsTable tbody');
+
+        admission.pages.forEach(page => {
+          page.students.forEach(student => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${student.serialNo}</td>
+              <td>${student.indexNo}</td>
+              <td>${student.name}</td>
+              <td>${student.gender}</td>
+              <td>${student.year}</td>
+              <td>${student.districtName}</td>
+              <td>${student.course}</td>
+              <td>${student.totalWeight}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        });
+      })
+      .catch(err => console.error('Error loading JSON:', err));
+  </script>
+</body>
+</html>
